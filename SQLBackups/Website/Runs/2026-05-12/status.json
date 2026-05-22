@@ -1,0 +1,14 @@
+{
+    "tvl-TvlEfsCoreLive":  {
+                               "server":  "tvl.database.windows.net",
+                               "exportStarted":  "2026-05-14 14:33:38",
+                               "exportCompleted":  "2026-05-14 15:20:25",
+                               "clearedFromLocal":  "removed"
+                           },
+    "sqlefscoreus-EFSCoreUS":  {
+                                   "server":  "sqlefscoreus.database.windows.net",
+                                   "exportStarted":  "2026-05-14 15:20:25",
+                                   "exportCompleted":  "incomplete",
+                                   "clearedFromLocal":  "removed"
+                               }
+}

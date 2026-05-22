@@ -1,0 +1,7 @@
+{
+  "databases": [
+    "sqlserverzeusuk-EFSCoreMain",
+    "sqlefscoreus-EFSCoreUS",
+    "tvl-TvlEfsCoreLive"
+  ]
+}

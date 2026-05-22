@@ -1,0 +1,241 @@
+2026-05-15 14:24:33|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:24:34|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:24:34|red|sqlpackage|*** Argument 'SourceUser' has an invalid value: ''.
+2026-05-15 14:24:34|red|sqlpackage|*** Argument 'SourcePassword' has an invalid value: ''.
+2026-05-15 14:24:34|purple|script|FAILED: Epsom (exit code 1)
+2026-05-15 14:24:34|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:24:34|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:24:35|red|sqlpackage|*** Argument 'SourceUser' has an invalid value: ''.
+2026-05-15 14:24:35|red|sqlpackage|*** Argument 'SourcePassword' has an invalid value: ''.
+2026-05-15 14:24:35|purple|script|FAILED: xxtestdatabase (exit code 1)
+2026-05-15 14:24:35|purple|script|Starting retention cleanup
+2026-05-15 14:24:35|purple|script|RETENTION: folders found = 5
+2026-05-15 14:24:35|purple|script|RETENTION: Removing backup folder 2026-02
+2026-05-15 14:24:35|purple|script|RETENTION: Updated status.json for 2026-02
+2026-05-15 14:24:35|purple|script|RETENTION: Removing backup folder 2026-03
+2026-05-15 14:24:35|purple|script|RETENTION: Updated status.json for 2026-03
+2026-05-15 14:24:35|purple|script|RETENTION: Removing backup folder 2026-04
+2026-05-15 14:24:35|purple|script|RETENTION: Removing backup folder 2026-05
+2026-05-15 14:24:35|purple|script|RETENTION: Updated status.json for 2026-05
+2026-05-15 14:24:35|purple|script|Retention cleanup complete
+2026-05-15 14:24:35|purple|script|All done! See you next month
+2026-05-15 14:32:21|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:32:22|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:32:22|green|sqlpackage|Connecting to database 'Epsom' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:32:23|green|sqlpackage|Extracting schema
+2026-05-15 14:32:23|green|sqlpackage|Extracting schema from database
+2026-05-15 14:32:37|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:32:37|green|sqlpackage|Validating schema model
+2026-05-15 14:32:37|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:32:37|green|sqlpackage|Validating schema
+2026-05-15 14:32:38|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:32:38|green|sqlpackage|Exporting data from database
+2026-05-15 14:32:38|green|sqlpackage|Exporting data
+2026-05-15 14:32:38|green|sqlpackage|Processing Export.
+2026-05-15 14:32:38|green|sqlpackage|Processing Table '[dbo].[tbl_processes]'.
+2026-05-15 14:32:38|green|sqlpackage|Processing Table '[dbo].[tbl_users]'.
+2026-05-15 14:32:38|green|sqlpackage|Processing Table '[dbo].[tbl_current_forms]'.
+2026-05-15 14:32:38|green|sqlpackage|Processing Table '[dbo].[tbl_archived_forms]'.
+2026-05-15 14:32:54|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-Epsom.bacpac'.
+2026-05-15 14:32:54|green|sqlpackage|Time elapsed 0:00:31.31
+2026-05-15 14:32:54|purple|script|SUCCESS: Epsom exported
+2026-05-15 14:32:54|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:32:54|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:32:54|green|sqlpackage|Connecting to database 'xxtestdatabase' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:32:55|green|sqlpackage|Extracting schema
+2026-05-15 14:32:55|green|sqlpackage|Extracting schema from database
+2026-05-15 14:33:32|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:33:32|green|sqlpackage|Validating schema model
+2026-05-15 14:33:32|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:33:32|green|sqlpackage|Validating schema
+2026-05-15 14:33:32|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:33:32|green|sqlpackage|Exporting data from database
+2026-05-15 14:33:32|green|sqlpackage|Exporting data
+2026-05-15 14:33:33|green|sqlpackage|Processing Export.
+2026-05-15 14:33:33|green|sqlpackage|Processing Table '[dbo].[products]'.
+2026-05-15 14:33:33|green|sqlpackage|Processing Table '[dbo].[customers]'.
+2026-05-15 14:33:33|green|sqlpackage|Processing Table '[dbo].[order_items]'.
+2026-05-15 14:33:33|green|sqlpackage|Processing Table '[dbo].[orders]'.
+2026-05-15 14:33:34|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-xxtestdatabase.bacpac'.
+2026-05-15 14:33:34|green|sqlpackage|Time elapsed 0:00:39.88
+2026-05-15 14:33:34|purple|script|SUCCESS: xxtestdatabase exported
+2026-05-15 14:33:34|purple|script|Starting retention cleanup
+2026-05-15 14:33:34|purple|script|RETENTION: folders found = 1
+2026-05-15 14:33:34|purple|script|Retention cleanup complete
+2026-05-15 14:33:34|purple|script|All done! See you next month
+2026-05-15 14:34:04|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:34:04|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:34:05|green|sqlpackage|Connecting to database 'Epsom' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:34:06|green|sqlpackage|Extracting schema
+2026-05-15 14:34:06|green|sqlpackage|Extracting schema from database
+2026-05-15 14:34:21|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:34:21|green|sqlpackage|Validating schema model
+2026-05-15 14:34:22|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:34:22|green|sqlpackage|Validating schema
+2026-05-15 14:34:22|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:34:23|green|sqlpackage|Exporting data from database
+2026-05-15 14:34:23|green|sqlpackage|Exporting data
+2026-05-15 14:34:23|green|sqlpackage|Processing Export.
+2026-05-15 14:34:24|green|sqlpackage|Processing Table '[dbo].[tbl_processes]'.
+2026-05-15 14:34:24|green|sqlpackage|Processing Table '[dbo].[tbl_users]'.
+2026-05-15 14:34:24|green|sqlpackage|Processing Table '[dbo].[tbl_current_forms]'.
+2026-05-15 14:34:24|green|sqlpackage|Processing Table '[dbo].[tbl_archived_forms]'.
+2026-05-15 14:34:40|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-Epsom.bacpac'.
+2026-05-15 14:34:40|green|sqlpackage|Time elapsed 0:00:34.85
+2026-05-15 14:34:40|purple|script|SUCCESS: Epsom exported
+2026-05-15 14:34:40|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:34:40|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:34:40|green|sqlpackage|Connecting to database 'xxtestdatabase' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:34:41|green|sqlpackage|Extracting schema
+2026-05-15 14:34:41|green|sqlpackage|Extracting schema from database
+2026-05-15 14:34:57|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:34:57|green|sqlpackage|Validating schema model
+2026-05-15 14:34:57|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:34:57|green|sqlpackage|Validating schema
+2026-05-15 14:34:58|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:34:58|green|sqlpackage|Exporting data from database
+2026-05-15 14:34:58|green|sqlpackage|Exporting data
+2026-05-15 14:34:59|green|sqlpackage|Processing Export.
+2026-05-15 14:34:59|green|sqlpackage|Processing Table '[dbo].[products]'.
+2026-05-15 14:34:59|green|sqlpackage|Processing Table '[dbo].[customers]'.
+2026-05-15 14:34:59|green|sqlpackage|Processing Table '[dbo].[order_items]'.
+2026-05-15 14:34:59|green|sqlpackage|Processing Table '[dbo].[orders]'.
+2026-05-15 14:35:01|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-xxtestdatabase.bacpac'.
+2026-05-15 14:35:01|green|sqlpackage|Time elapsed 0:00:20.74
+2026-05-15 14:35:01|purple|script|SUCCESS: xxtestdatabase exported
+2026-05-15 14:35:01|purple|script|Starting retention cleanup
+2026-05-15 14:35:01|purple|script|RETENTION: folders found = 1
+2026-05-15 14:35:01|purple|script|Retention cleanup complete
+2026-05-15 14:35:01|purple|script|All done! See you next month
+2026-05-15 14:35:29|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:35:29|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:35:30|green|sqlpackage|Connecting to database 'Epsom' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:35:31|green|sqlpackage|Extracting schema
+2026-05-15 14:35:31|green|sqlpackage|Extracting schema from database
+2026-05-15 14:35:45|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:35:45|green|sqlpackage|Validating schema model
+2026-05-15 14:35:45|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:35:45|green|sqlpackage|Validating schema
+2026-05-15 14:35:45|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:35:45|green|sqlpackage|Exporting data from database
+2026-05-15 14:35:45|green|sqlpackage|Exporting data
+2026-05-15 14:35:46|green|sqlpackage|Processing Export.
+2026-05-15 14:35:46|green|sqlpackage|Processing Table '[dbo].[tbl_processes]'.
+2026-05-15 14:35:46|green|sqlpackage|Processing Table '[dbo].[tbl_users]'.
+2026-05-15 14:35:46|green|sqlpackage|Processing Table '[dbo].[tbl_current_forms]'.
+2026-05-15 14:35:46|green|sqlpackage|Processing Table '[dbo].[tbl_archived_forms]'.
+2026-05-15 14:36:01|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-Epsom.bacpac'.
+2026-05-15 14:36:01|green|sqlpackage|Time elapsed 0:00:31.09
+2026-05-15 14:36:01|purple|script|SUCCESS: Epsom exported
+2026-05-15 14:36:01|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:36:01|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:36:02|green|sqlpackage|Connecting to database 'xxtestdatabase' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:36:03|green|sqlpackage|Extracting schema
+2026-05-15 14:36:03|green|sqlpackage|Extracting schema from database
+2026-05-15 14:36:21|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:36:21|green|sqlpackage|Validating schema model
+2026-05-15 14:36:21|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:36:21|green|sqlpackage|Validating schema
+2026-05-15 14:36:21|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:36:21|green|sqlpackage|Exporting data from database
+2026-05-15 14:36:21|green|sqlpackage|Exporting data
+2026-05-15 14:36:21|green|sqlpackage|Processing Export.
+2026-05-15 14:36:22|green|sqlpackage|Processing Table '[dbo].[products]'.
+2026-05-15 14:36:22|green|sqlpackage|Processing Table '[dbo].[customers]'.
+2026-05-15 14:36:22|green|sqlpackage|Processing Table '[dbo].[order_items]'.
+2026-05-15 14:36:22|green|sqlpackage|Processing Table '[dbo].[orders]'.
+2026-05-15 14:36:23|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-xxtestdatabase.bacpac'.
+2026-05-15 14:36:23|green|sqlpackage|Time elapsed 0:00:20.87
+2026-05-15 14:36:23|purple|script|SUCCESS: xxtestdatabase exported
+2026-05-15 14:36:23|purple|script|Starting retention cleanup
+2026-05-15 14:36:23|purple|script|RETENTION: folders found = 1
+2026-05-15 14:36:23|purple|script|Retention cleanup complete
+2026-05-15 14:36:23|purple|script|All done! See you next month
+2026-05-15 14:39:04|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:39:04|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:39:04|green|sqlpackage|Connecting to database 'Epsom' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:39:05|green|sqlpackage|Extracting schema
+2026-05-15 14:39:05|green|sqlpackage|Extracting schema from database
+2026-05-15 14:39:18|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:39:18|green|sqlpackage|Validating schema model
+2026-05-15 14:39:18|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:39:18|green|sqlpackage|Validating schema
+2026-05-15 14:39:19|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:39:19|green|sqlpackage|Exporting data from database
+2026-05-15 14:39:19|green|sqlpackage|Exporting data
+2026-05-15 14:39:19|green|sqlpackage|Processing Export.
+2026-05-15 14:39:19|green|sqlpackage|Processing Table '[dbo].[tbl_processes]'.
+2026-05-15 14:39:19|green|sqlpackage|Processing Table '[dbo].[tbl_users]'.
+2026-05-15 14:39:19|green|sqlpackage|Processing Table '[dbo].[tbl_current_forms]'.
+2026-05-15 14:39:19|green|sqlpackage|Processing Table '[dbo].[tbl_archived_forms]'.
+2026-05-15 14:39:37|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-Epsom.bacpac'.
+2026-05-15 14:39:37|green|sqlpackage|Time elapsed 0:00:33.49
+2026-05-15 14:39:38|purple|script|SUCCESS: Epsom exported
+2026-05-15 14:39:38|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:39:38|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:39:38|green|sqlpackage|Connecting to database 'xxtestdatabase' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:39:39|green|sqlpackage|Extracting schema
+2026-05-15 14:39:39|green|sqlpackage|Extracting schema from database
+2026-05-15 14:39:54|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:39:54|green|sqlpackage|Validating schema model
+2026-05-15 14:39:54|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:39:54|green|sqlpackage|Validating schema
+2026-05-15 14:39:54|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:39:54|green|sqlpackage|Exporting data from database
+2026-05-15 14:39:54|green|sqlpackage|Exporting data
+2026-05-15 14:39:55|green|sqlpackage|Processing Export.
+2026-05-15 14:39:55|green|sqlpackage|Processing Table '[dbo].[products]'.
+2026-05-15 14:39:55|green|sqlpackage|Processing Table '[dbo].[customers]'.
+2026-05-15 14:39:55|green|sqlpackage|Processing Table '[dbo].[order_items]'.
+2026-05-15 14:39:55|green|sqlpackage|Processing Table '[dbo].[orders]'.
+2026-05-15 14:39:56|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-xxtestdatabase.bacpac'.
+2026-05-15 14:39:56|green|sqlpackage|Time elapsed 0:00:18.14
+2026-05-15 14:39:56|purple|script|SUCCESS: xxtestdatabase exported
+2026-05-15 14:39:56|purple|script|Starting retention cleanup
+2026-05-15 14:39:56|purple|script|RETENTION: folders found = 1
+2026-05-15 14:39:56|purple|script|Retention cleanup complete
+2026-05-15 14:39:56|purple|script|All done! See you next month
+2026-05-15 14:48:57|purple|script|Starting export for Epsom on vf-sql-uk.database.windows.net
+2026-05-15 14:48:57|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / Epsom
+2026-05-15 14:48:58|green|sqlpackage|Connecting to database 'Epsom' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:48:58|green|sqlpackage|Extracting schema
+2026-05-15 14:48:58|green|sqlpackage|Extracting schema from database
+2026-05-15 14:49:12|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:49:12|green|sqlpackage|Validating schema model
+2026-05-15 14:49:12|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:49:12|green|sqlpackage|Validating schema
+2026-05-15 14:49:12|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:49:13|green|sqlpackage|Exporting data from database
+2026-05-15 14:49:13|green|sqlpackage|Exporting data
+2026-05-15 14:49:13|green|sqlpackage|Processing Export.
+2026-05-15 14:49:13|green|sqlpackage|Processing Table '[dbo].[tbl_processes]'.
+2026-05-15 14:49:13|green|sqlpackage|Processing Table '[dbo].[tbl_users]'.
+2026-05-15 14:49:13|green|sqlpackage|Processing Table '[dbo].[tbl_current_forms]'.
+2026-05-15 14:49:13|green|sqlpackage|Processing Table '[dbo].[tbl_archived_forms]'.
+2026-05-15 14:49:32|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-Epsom.bacpac'.
+2026-05-15 14:49:32|green|sqlpackage|Time elapsed 0:00:33.88
+2026-05-15 14:49:32|purple|script|SUCCESS: Epsom exported
+2026-05-15 14:49:32|purple|script|Starting export for xxtestdatabase on vf-sql-uk.database.windows.net
+2026-05-15 14:49:32|purple|script|Using Service Principal authentication for vf-sql-uk.database.windows.net / xxtestdatabase
+2026-05-15 14:49:32|green|sqlpackage|Connecting to database 'xxtestdatabase' on server 'vf-sql-uk.database.windows.net'.
+2026-05-15 14:49:33|green|sqlpackage|Extracting schema
+2026-05-15 14:49:33|green|sqlpackage|Extracting schema from database
+2026-05-15 14:49:48|green|sqlpackage|Resolving references in schema model
+2026-05-15 14:49:48|green|sqlpackage|Validating schema model
+2026-05-15 14:49:48|green|sqlpackage|Validating schema model for data package
+2026-05-15 14:49:48|green|sqlpackage|Validating schema
+2026-05-15 14:49:49|green|sqlpackage|Processing tables for data extraction
+2026-05-15 14:49:49|green|sqlpackage|Exporting data from database
+2026-05-15 14:49:49|green|sqlpackage|Exporting data
+2026-05-15 14:49:49|green|sqlpackage|Processing Export.
+2026-05-15 14:49:49|green|sqlpackage|Processing Table '[dbo].[products]'.
+2026-05-15 14:49:49|green|sqlpackage|Processing Table '[dbo].[customers]'.
+2026-05-15 14:49:49|green|sqlpackage|Processing Table '[dbo].[order_items]'.
+2026-05-15 14:49:49|green|sqlpackage|Processing Table '[dbo].[orders]'.
+2026-05-15 14:49:51|green|sqlpackage|Successfully exported database and saved it to file 'C:\SQLBackups\Backups\2026-05-15\vf-sql-uk-xxtestdatabase.bacpac'.
+2026-05-15 14:49:51|green|sqlpackage|Time elapsed 0:00:18.40
+2026-05-15 14:49:51|purple|script|SUCCESS: xxtestdatabase exported
+2026-05-15 14:49:51|purple|script|Starting retention cleanup
+2026-05-15 14:49:51|purple|script|RETENTION: folders found = 1
+2026-05-15 14:49:51|purple|script|Retention cleanup complete
+2026-05-15 14:49:51|purple|script|All done! See you next week

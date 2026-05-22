@@ -1,0 +1,17 @@
+{
+  "db1": {
+    "downloadStarted": "2026-05-01 10:10",
+    "downloadCompleted": "2026-05-01 10:15",
+    "clearedFromLocal": "incomplete"
+  },
+  "db2": {
+    "downloadStarted": "incomplete",
+    "downloadCompleted": "incomplete",
+    "clearedFromLocal": "incomplete"
+  },
+  "db3": {
+    "downloadStarted": "incomplete",
+    "downloadCompleted": "incomplete",
+    "clearedFromLocal": "incomplete"
+  }
+}

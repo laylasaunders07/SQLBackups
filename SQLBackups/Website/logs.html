@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fullscreen Logs</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        #controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #333;
+        }
+
+        #leftControls,
+        #rightControls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #rightControls {
+            margin-left: auto;
+        }
+
+        #logBox {
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            background: #000;
+            color: #fff;
+            font-family: monospace;
+            padding: 10px;
+            white-space: pre-wrap;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        select, button, input {
+            padding: 5px;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 0, 0.18);
+            transition: background 0.6s ease;
+        }
+
+        .highlight-jump {
+            background: rgba(0, 140, 255, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="controls">
+
+    <div id="leftControls">
+        <h2>Fullscreen Logs</h2>
+        <select id="runSelect"></select>
+    </div>
+
+    <div id="rightControls"></div>
+
+</div>
+
+<div id="logBox"></div>
+
+<script>
+
+let selectedRun = null;
+
+// SEARCH STATE (UNCHANGED)
+let matches = [];
+let matchIndex = 0;
+
+// JUMP STATE (NEW, ISOLATED)
+let jumpMatches = [];
+let jumpIndex = 0;
+
+// ---------------- LOAD ----------------
+async function loadLogs(run) {
+
+    const logBox = document.getElementById("logBox");
+
+    try {
+        const res = await fetch(`/runs/${run}/script.log?ts=${Date.now()}`);
+        const text = await res.text();
+
+        const filter = new URLSearchParams(window.location.search).get("filter") || "all";
+
+        renderLogs(text, filter);
+
+        logBox.scrollTop = 0;
+
+        setTimeout(updateMatches, 50);
+        setTimeout(updateJumpMatches, 50);
+
+    } catch (err) {
+        logBox.textContent = "Unable to load logs";
+    }
+}
+
+// ---------------- RENDER (UNCHANGED) ----------------
+function renderLogs(text, filter) {
+
+    const logBox = document.getElementById("logBox");
+
+    const search = (
+        new URLSearchParams(window.location.search)
+            .get("search") || ""
+    ).toLowerCase();
+
+    const lines = text
+        .split("\n")
+        .filter(l => l.trim() !== "")
+        .slice(-20000);
+
+    logBox.innerHTML = lines
+        .filter(line => {
+
+            if (search && !line.toLowerCase().includes(search)) {
+                return false;
+            }
+
+            const parts = line.split("|");
+            if (parts.length < 3) return true;
+
+            const color = parts[1];
+            const source = parts[2];
+
+            if (filter === "all") return true;
+            if (filter === "sqlpackageerr") return color === "red" && source === "sqlpackage";
+            if (filter === "sqlpackageok") return color === "green" && source === "sqlpackage";
+            if (filter === "script") return source === "script";
+
+            return true;
+        })
+        .map(line => {
+
+            const parts = line.split("|");
+
+            if (parts.length < 4) {
+                return `<div class="logLine" style="color:#888">${line}</div>`;
+            }
+
+            const time = parts[0];
+            const color = parts[1];
+            const source = parts[2];
+            const message = parts.slice(3).join("|");
+
+            let c = "#fff";
+            if (color === "red") c = "#ff4d4d";
+            if (color === "green") c = "#4dff88";
+            if (color === "purple") c = "#c084fc";
+            if (color === "orange") c = "#ffb84d";
+            if (color === "yellow") c = "#ffe066";
+
+            return `<div class="logLine" data-time="${time}" style="color:${c}; margin-left:100px; margin-right:100px">
+<span style="opacity:0.6">[${time}]</span><span style="font-weight:bold">[${source}]</span>
+${message}</div>`;
+        })
+        .join("");
+}
+
+// ---------------- SEARCH (UNCHANGED LOGIC) ----------------
+function updateMatches() {
+
+    const search = (new URLSearchParams(window.location.search).get("search") || "").toLowerCase();
+
+    const lines = document.querySelectorAll(".logLine");
+
+    matches = [];
+
+    lines.forEach(el => {
+        if (search && el.innerText.toLowerCase().includes(search)) {
+            matches.push(el);
+        }
+    });
+
+    matchIndex = 0;
+    updateNavUI();
+    highlightMatch();
+}
+
+function highlightMatch() {
+
+    document.querySelectorAll(".highlight")
+        .forEach(e => e.classList.remove("highlight"));
+
+    if (!matches.length) return;
+
+    const el = matches[matchIndex];
+
+    el.classList.add("highlight");
+    el.scrollIntoView({ block: "center" });
+
+    setTimeout(() => el.classList.remove("highlight"), 2000);
+}
+
+function updateNavUI() {
+
+    if (!navWrap) return;
+
+    if (matches.length <= 1) {
+        navWrap.style.display = "none";
+        return;
+    }
+
+    navWrap.style.display = "flex";
+    counter.innerText = `${matchIndex + 1} / ${matches.length}`;
+}
+
+// ---------------- JUMP (FULLY INDEPENDENT) ----------------
+function updateJumpMatches() {
+
+    const val = jumpInput.value.trim().toLowerCase();
+
+    const lines = document.querySelectorAll(".logLine");
+
+    jumpMatches = [];
+
+    if (!val) {
+        updateJumpUI();
+        return;
+    }
+
+    lines.forEach(el => {
+        const time = (el.getAttribute("data-time") || "").toLowerCase();
+
+        if (time.includes(val)) {
+            jumpMatches.push(el);
+        }
+    });
+
+    jumpIndex = 0;
+    updateJumpUI();
+    goToJump();
+}
+
+function goToJump() {
+
+    if (!jumpMatches.length) return;
+
+    document.querySelectorAll(".highlight-jump")
+        .forEach(e => e.classList.remove("highlight-jump"));
+
+    const el = jumpMatches[jumpIndex];
+
+    el.classList.add("highlight-jump");
+    el.scrollIntoView({ block: "center" });
+
+    setTimeout(() => el.classList.remove("highlight-jump"), 2000);
+}
+
+function updateJumpUI() {
+
+    if (!jumpCounter) return;
+
+    if (jumpMatches.length <= 1) {
+        jumpCounter.innerText = "";
+        return;
+    }
+
+    jumpCounter.innerText = `${jumpIndex + 1} / ${jumpMatches.length}`;
+}
+
+// ---------------- INIT ----------------
+async function init() {
+
+    const rightControls = document.getElementById("rightControls");
+    const leftControls = document.getElementById("leftControls");
+
+    const params = new URLSearchParams(window.location.search);
+
+    const initialSearch = params.get("search") || "";
+    const initialJump = params.get("jump") || "";
+
+    const runs = await fetch("/runs/runs.json")
+        .then(r => r.json())
+        .catch(() => ["2026-05"]);
+
+    selectedRun = params.get("run") || runs[0];
+
+    const select = document.getElementById("runSelect");
+
+    runs.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r;
+        opt.text = r;
+
+        if (r === selectedRun) {
+            opt.selected = true;
+        }
+
+        select.appendChild(opt);
+    });
+
+    const dashboardBtn = document.createElement("button");
+
+    dashboardBtn.innerText = "Back To Dashboard View";
+
+    dashboardBtn.onclick = () => {
+        window.location.href = "/";
+    };
+
+    leftControls.appendChild(dashboardBtn);
+
+    select.onchange = () => {
+        const p = new URLSearchParams(location.search);
+        p.set("run", select.value);
+        location.search = p.toString();
+    };
+
+    const bottomBtn = document.createElement("button");
+    bottomBtn.innerText = "Snap To Bottom";
+    bottomBtn.onclick = () => {
+        document.getElementById("logBox").scrollTop =
+            document.getElementById("logBox").scrollHeight;
+    };
+    leftControls.appendChild(bottomBtn);
+
+    // ---------------- JUMP UI ----------------
+    const jumpWrap = document.createElement("div");
+    jumpWrap.style.display = "flex";
+    jumpWrap.style.gap = "5px";
+    jumpWrap.style.alignItems = "center";
+
+    window.jumpInput = document.createElement("input");
+    jumpInput.placeholder = "Jump to timestamp...";
+
+    const jumpPrev = document.createElement("button");
+    jumpPrev.innerText = "<";
+
+    const jumpNext = document.createElement("button");
+    jumpNext.innerText = ">";
+
+    const jumpCounter = document.createElement("span");
+
+    window.jumpCounter = jumpCounter;
+
+    jumpWrap.appendChild(jumpInput);
+    jumpWrap.appendChild(jumpPrev);
+    jumpWrap.appendChild(jumpNext);
+    jumpWrap.appendChild(jumpCounter);
+
+    leftControls.appendChild(jumpWrap);
+
+    jumpInput.oninput = () => {
+        const url = new URL(location.href);
+        url.searchParams.set("jump", jumpInput.value);
+        history.replaceState({}, "", url);
+        updateJumpMatches();
+    };
+
+    jumpPrev.onclick = () => {
+        if (!jumpMatches.length) return;
+        jumpIndex = (jumpIndex - 1 + jumpMatches.length) % jumpMatches.length;
+        updateJumpUI();
+        goToJump();
+    };
+
+    jumpNext.onclick = () => {
+        if (!jumpMatches.length) return;
+        jumpIndex = (jumpIndex + 1) % jumpMatches.length;
+        updateJumpUI();
+        goToJump();
+    };
+
+    // ---------------- FILTERS ----------------
+    const filters = [
+        { key: "all", label: "All" },
+        { key: "sqlpackageerr", label: "SQL Errors" },
+        { key: "sqlpackageok", label: "SQL Actions" },
+        { key: "script", label: "Script Logs" }
+    ];
+
+    filters.forEach(f => {
+
+        const btn = document.createElement("button");
+
+        btn.innerText = f.label;
+
+        btn.onclick = () => {
+
+            const url = new URL(location.href);
+
+            if (f.key === "all") {
+                url.searchParams.delete("filter");
+            } else {
+                url.searchParams.set("filter", f.key);
+            }
+
+            location.search = url.searchParams.toString();
+        };
+
+        rightControls.appendChild(btn);
+    });
+
+    // ---------------- SEARCH UI ----------------
+    const searchBox = document.createElement("input");
+    searchBox.placeholder = "Search logs...";
+
+    searchBox.value = initialSearch;
+
+    searchBox.onchange = () => {
+        const url = new URL(location.href);
+
+        if (searchBox.value.trim()) {
+            url.searchParams.set("search", searchBox.value.trim());
+        } else {
+            url.searchParams.delete("search");
+        }
+
+        location.search = url.searchParams.toString();
+    };
+
+    rightControls.appendChild(searchBox);
+
+    // ---------------- NAV ----------------
+    const navWrap = document.createElement("div");
+    const prevBtn = document.createElement("button");
+    const nextBtn = document.createElement("button");
+    const counter = document.createElement("span");
+
+    prevBtn.innerText = "◀";
+    nextBtn.innerText = "▶";
+
+
+
+    rightControls.appendChild(navWrap);
+
+    window.navWrap = navWrap;
+    window.counter = counter;
+
+    prevBtn.onclick = () => {
+        if (!matches.length) return;
+        matchIndex = (matchIndex - 1 + matches.length) % matches.length;
+        updateNavUI();
+        highlightMatch();
+    };
+
+    nextBtn.onclick = () => {
+        if (!matches.length) return;
+        matchIndex = (matchIndex + 1) % matches.length;
+        updateNavUI();
+        highlightMatch();
+    };
+
+    // ---------------- LOAD ----------------
+    loadLogs(selectedRun);
+
+    setTimeout(() => {
+        if (initialJump) {
+            jumpInput.value = initialJump;
+            updateJumpMatches();
+        }
+    }, 200);
+}
+
+init();
+
+</script>
+
+</body>
+</html>

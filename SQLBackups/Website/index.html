@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Backup Status</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 
+    viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body>
+
+<h2>Database Backup Status</h2>
+
+<p id="monthLabel"></p>
+
+<div id="logBox" style="
+    height: 200px;
+    overflow-y: auto;
+    background: #000000;
+    color: #000000;
+    font-family: monospace;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #000000;
+    white-space: pre-wrap;
+"></div>
+
+<table border="1" id="statusTable">
+    <tr>
+        <th>Database</th>
+        <th>Export Started</th>
+        <th>Export Complete</th>
+        <th>Removed</th>
+    </tr>
+</table>
+
+<script>
+
+async function loadLogs(month) {
+
+    const logBox = document.getElementById("logBox");
+
+    // detect if user is already near bottom BEFORE update
+    const isNearBottom =
+        logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 50;
+
+    try {
+
+        const res = await fetch(`/runs/${month}/script.log?ts=${Date.now()}`);
+        const text = await res.text();
+
+        renderLogs(text);
+
+        // only auto-scroll if user was already near bottom
+        if (isNearBottom) {
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+    } catch (err) {
+
+        logBox.textContent = "Unable to load logs";
+    }
+}
+
+function renderLogs(text) {
+
+    const logBox = document.getElementById("logBox");
+
+    const lines = text
+        .split("\n")
+        .filter(l => l.trim() !== "")
+        .slice(-500);
+
+    logBox.innerHTML = lines.map(line => {
+
+        const parts = line.split("|");
+
+        // fallback for broken/legacy logs
+        if (parts.length < 4) {
+            return `<div style="color:#999">${line}</div>`;
+        }
+
+        const time = parts[0];
+        const color = parts[1];
+        const source = parts[2];
+        const message = parts.slice(3).join("|");
+
+        let c = "#ffffff";
+        if (color === "red") c = "#ff4d4d";
+        if (color === "green") c = "#4dff88";
+        if (color === "purple") c = "#c084fc";
+
+        return `<div style="color:${c}"><span style="opacity:0.6">[${time}]</span><span style="font-weight:bold">[${source}]</span>${message}</div>`;
+    }).join("");
+}
+
+function getState(value, exists) {
+    if (!exists) return "purple";
+    if (value === "failed") return "red";
+    if (value === "incomplete") return "orange";
+    if (value) return "lightgreen";
+    return "red";
+}
+
+function getEndState(value, exists) {
+    if (!value || value === "incomplete") return "yellow";
+    return "lightgreen";
+}
+
+async function loadData() {
+
+    const params = new URLSearchParams(window.location.search);
+    let selectedMonth = params.get("month");
+
+    // 📦 load available months
+    const months = await fetch("/runs/runs.json")
+        .then(r => r.json())
+        .catch(() => ["2026-05"]);
+
+    // 🧠 default to newest month
+    if (!selectedMonth) {
+        selectedMonth = months[0];
+    }
+
+    // 📌 create top controls container
+    const controls = document.createElement("div");
+    controls.style.display = "flex";
+    controls.style.gap = "10px";
+    controls.style.marginBottom = "15px";
+    controls.style.alignItems = "center";
+
+    // 📌 build dropdown
+    const dropdown = document.createElement("select");
+
+    months.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.text = m;
+
+        if (m === selectedMonth) {
+            opt.selected = true;
+        }
+
+        dropdown.appendChild(opt);
+    });
+
+    dropdown.onchange = () => {
+        window.location.search = "?month=" + dropdown.value;
+    };
+
+    // 📌 create button
+    const button = document.createElement("button");
+    button.innerText = "Fullscreen Logs";
+
+    button.onclick = () => {
+        window.location.href = "/logs.html";
+    };
+
+    // 📌 add controls
+    controls.appendChild(dropdown);
+    controls.appendChild(button);
+
+    // 📌 insert into page
+    document.body.insertBefore(controls, document.body.firstChild);
+
+    // 📄 load data files
+    const master = await fetch("/master.json")
+        .then(r => r.json())
+        .catch(() => ({ databases: [] }));
+
+    const status = await fetch(`/runs/${selectedMonth}/status.json`)
+        .then(r => r.json())
+        .catch(() => ({}));
+
+    // 🧠 merge DB list
+    const dbSet = new Set([
+        ...(master.databases || []),
+        ...Object.keys(status)
+    ]);
+
+    const table = document.getElementById("statusTable");
+
+    dbSet.forEach(db => {
+
+        const a = status[db] || {};
+
+        let row = table.insertRow();
+
+        // Database name
+        row.insertCell().innerText = db;
+
+        // Export Started
+        let cell = row.insertCell();
+        cell.innerText = a.exportStarted || "";
+        cell.style.backgroundColor = getState(a.exportStarted, "exportStarted" in a);
+
+        // Export Completed
+        cell = row.insertCell();
+        cell.innerText = a.exportCompleted || "";
+        cell.style.backgroundColor = getState(a.exportCompleted, "exportCompleted" in a);
+
+        // Removed (special rule)
+        cell = row.insertCell();
+        cell.innerText = a.clearedFromLocal || "";
+        cell.style.backgroundColor = getEndState(a.clearedFromLocal, "clearedFromLocal" in a);
+    });
+
+loadLogs(selectedMonth);
+
+// optional auto-refresh every 10 seconds
+setInterval(() => loadLogs(selectedMonth), 10000);
+
+}
+
+loadData();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+    "vf-sql-uk-Epsom":  {
+                            "server":  "vf-sql-uk.database.windows.net",
+                            "exportStarted":  "2026-05-15 14:48:57",
+                            "exportCompleted":  "2026-05-15 14:49:32",
+                            "clearedFromLocal":  "incomplete"
+                        },
+    "vf-sql-uk-xxtestdatabase":  {
+                                     "server":  "vf-sql-uk.database.windows.net",
+                                     "exportStarted":  "2026-05-15 14:49:32",
+                                     "exportCompleted":  "2026-05-15 14:49:51",
+                                     "clearedFromLocal":  "incomplete"
+                                 }
+}

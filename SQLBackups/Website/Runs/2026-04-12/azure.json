@@ -1,0 +1,14 @@
+{
+  "db1": {
+    "exportStarted": "2026-05-01 09:31",
+    "exportCompleted": "2026-05-01 09:45"
+  },
+  "db2": {
+    "exportStarted": "2026-05-01 09:32",
+    "exportCompleted": "incomplete"
+  },
+  "db3": {
+    "exportStarted": "incomplete",
+    "exportCompleted": "incomplete"
+  }
+}
